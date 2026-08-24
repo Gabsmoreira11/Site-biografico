@@ -1,128 +1,998 @@
+/* ========================================
+   RESET
+======================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
+
+/* ========================================
+   VARIÁVEIS - TEMA ESCURO
+======================================== */
+
 :root {
+
     --text-color: white;
-    --bg-url: url("assests/bg-mobile.jpg");
+    --bg-url: url("./assests/bg-mobile.jpg");
     --stroke-color: rgba(255, 255, 255, 0.5);
     --surface-color: rgba(255, 255, 255, 0.05);
-    --surface-color-hover: rgba(0, 0, 0, 0.2);
+    --surface-color-hover: rgba(255, 255, 255, 0.12);
     --highlight-color: rgba(255, 255, 255, 0.2);
-    --switch-bg--url: url("./assests/moon.svg");
-}
-.light {
-    --text-color: black;
-    --bg-url: url("assests/bg-mobile-light.jpg");
-    --stroke-color: rgba(0, 0, 0, 0.5);
-    --surface-color: rgba(0, 0, 0, 0.05);
-    --surface-color-hover: rgba(0, 0, 0, 0.2);
-    --highlight-color: rgba(0, 0, 0, 0.1);
-    --switch-bg--url: url(./assests/sun.svg);
-}
-body {
-    background-image: var(--bg-url);
-    background-repeat: no-repeat;
-    background-position: top center;
-    background-size: cover;
-}
-body * {
-    font-family: 'Inter', sans-serif;
-    color: var(--text-color);
+
+    --switch-bg-url: url("./assests/moon.svg");
 }
 
+
+/* ========================================
+   TEMA CLARO
+======================================== */
+
+.light {
+
+    --text-color: black;
+    --bg-url: url("./assests/bg-mobile-light.jpg");
+    --stroke-color: rgba(0, 0, 0, 0.5);
+    --surface-color: rgba(255, 255, 255, 0.35);
+    --surface-color-hover: rgba(0, 0, 0, 0.08);
+    --highlight-color: rgba(0, 0, 0, 0.1);
+
+    --switch-bg-url: url("./assests/sun.svg");
+
+}
+
+
+/* ========================================
+   HTML
+======================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+
+    min-height: 100vh;
+
+    background-image: var(--bg-url);
+
+    background-repeat: no-repeat;
+
+    background-position: top center;
+
+    background-size: cover;
+
+    background-attachment: fixed;
+
+}
+
+
+/* ========================================
+   FONTE
+======================================== */
+
+body * {
+
+    font-family: "Inter", sans-serif;
+
+    color: var(--text-color);
+
+}
+
+
+/* ========================================
+   CONTAINER DA HOME
+======================================== */
+
 #container {
+
     width: 360px;
-    margin: 56px auto 0px;
+
+    margin: 56px auto 0;
+
     padding: 0 24px;
+
 }
+
+
+/* ========================================
+   PERFIL
+======================================== */
+
 #profile {
+
     text-align: center;
+
     padding: 24px;
+
 }
+
+
 #profile img {
+
     width: 112px;
+
+    height: 112px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 2px solid var(--stroke-color);
+
 }
+
+
 #profile p {
+
     font-weight: 500;
+
     line-height: 24px;
+
     margin-top: 8px;
+
 }
+
+
+/* ========================================
+   BOTÃO DARK / LIGHT
+======================================== */
+
 #switch {
     position: relative;
     width: 64px;
     margin: 4px auto;
 }
+
 #switch button {
     width: 32px;
     height: 32px;
-    background: white var(--switch-bg--url) no-repeat center;
+
+    background-color: white;
+    background-image: var(--switch-bg-url);
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 18px 18px;
+
     border: 0;
     border-radius: 50%;
+
     position: absolute;
     z-index: 1;
+
     left: 0;
     top: 50%;
+
     transform: translateY(-50%);
+
+    cursor: pointer;
+
+    transition: left 0.25s ease;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
+
 .light #switch button {
-    right: 0;
-    left: initial;
+    left: 32px;
 }
-#switch span{
+
+#switch span {
     display: block;
+
     width: 64px;
     height: 24px;
+
     background: var(--surface-color);
+
     border: 1px solid var(--stroke-color);
-     backdrop-filter: blur(4px);
+
+    backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
+
     border-radius: 9999px;
 }
 
+/* ========================================
+   MENU
+======================================== */
+
 ul {
+
     list-style: none;
+
     display: flex;
+
     flex-direction: column;
+
     gap: 16px;
+
     padding: 24px 0;
+
 }
-ul li a{
+
+
+ul li a {
+
     display: flex;
+
     justify-content: center;
-    padding: 16px 24px;
-    background: var(--surface-color);
-    border: 1px solid var(--stroke-color);
-    border-radius: 8px;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    text-decoration: none;
-    font-weight: 500;
-    transition: background 0.2s;
-}
-ul li a:hover {
-    background: var(--surface-color-hover);
-    border: 1.5px solid var(--text-color);
-}
-#social-links {
-    display: flex;
-    justify-content: center;
-    padding: 24px 0;
-    font-size: 24px;
-}
-#social-links a {
-    display: flex;
-    justify-content: center;
+
     align-items: center;
-    padding: 16px;
-    border-radius: 50%;
-    transition: background 0.2s;
+
+    padding: 16px 24px;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--stroke-color);
+
+    border-radius: 8px;
+
+    backdrop-filter: blur(4px);
+
+    -webkit-backdrop-filter: blur(4px);
+
+    text-decoration: none;
+
+    font-weight: 500;
+
+    transition:
+        background 0.2s ease,
+        border 0.2s ease,
+        transform 0.2s ease;
+
 }
-#social-links a:hover {
-    background: var(--highlight-color);
+
+
+ul li a:hover {
+
+    background: var(--surface-color-hover);
+
+    border: 1px solid var(--text-color);
+
+    transform: translateY(-2px);
+
 }
-footer {
-    text-align: center;
+
+
+/* ========================================
+   REDES SOCIAIS
+======================================== */
+
+#social-links {
+
+    display: flex;
+
+    justify-content: center;
+
     padding: 24px 0;
+
+    font-size: 24px;
+
+}
+
+
+#social-links a {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 16px;
+
+    border-radius: 50%;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+
+#social-links a:hover {
+
+    background: var(--highlight-color);
+
+    transform: translateY(-3px);
+
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+
+    text-align: center;
+
+    padding: 24px 0;
+
+}
+
+
+footer p {
+
+    line-height: 1.5;
+
+}
+
+
+/* ========================================
+   PÁGINA SOBRE MIM
+======================================== */
+
+.sobre-page #container {
+
+    width: min(100% - 48px, 1100px);
+
+    margin: 40px auto 0;
+
+}
+
+
+/* ========================================
+   TÍTULO SOBRE MIM
+======================================== */
+
+#sobre-mim {
+
+    padding: 20px 0 40px;
+
+}
+
+
+#sobre-mim h1 {
+
+    text-align: center;
+
+    font-size: 40px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.subtitulo {
+
+    text-align: center;
+
+    opacity: 0.8;
+
+    margin-bottom: 32px;
+
+}
+
+
+/* ========================================
+   CARD DA BIOGRAFIA
+======================================== */
+
+.sobre-conteudo {
+
+    padding: 32px;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--stroke-color);
+
+    border-radius: 16px;
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.15);
+
+}
+
+
+.sobre-texto p {
+
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+
+    font-size: 16px;
+
+}
+
+
+.sobre-texto p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* ========================================
+   BOTÃO VOLTAR
+======================================== */
+
+.botao-voltar {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 100%;
+
+    max-width: 420px;
+
+    margin: 28px auto 0;
+
+    padding: 16px 24px;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--stroke-color);
+
+    border-radius: 8px;
+
+    backdrop-filter: blur(4px);
+
+    -webkit-backdrop-filter: blur(4px);
+
+    text-decoration: none;
+
+    font-weight: 500;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        border 0.2s ease;
+
+}
+
+
+.botao-voltar:hover {
+
+    background: var(--surface-color-hover);
+
+    border: 1px solid var(--text-color);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+    .sobre-page #container {
+
+        width: min(100% - 40px, 700px);
+
+    }
+
+}
+
+
+/* ========================================
+   CELULAR
+======================================== */
+
+@media (max-width: 700px) {
+
+    /* Container da Home */
+
+    #container {
+
+        width: min(100% - 32px, 500px);
+
+        margin-top: 24px;
+
+        padding: 0;
+
+    }
+
+
+    /* Container Sobre Mim */
+
+    .sobre-page #container {
+
+        width: min(100% - 32px, 500px);
+
+        margin-top: 24px;
+
+    }
+
+
+    /* Perfil */
+
+    #profile {
+
+        padding: 16px;
+
+    }
+
+
+    #profile img {
+
+        width: 96px;
+
+        height: 96px;
+
+    }
+
+
+    /* Título */
+
+    #sobre-mim h1 {
+
+        font-size: 30px;
+
+    }
+
+
+    .subtitulo {
+
+        font-size: 14px;
+
+        line-height: 1.6;
+
+        margin-bottom: 24px;
+
+    }
+
+
+    /* Card */
+
+    .sobre-conteudo {
+
+        padding: 20px;
+
+        border-radius: 14px;
+
+    }
+
+
+    /* Texto */
+
+    .sobre-texto p {
+
+        font-size: 15px;
+
+        line-height: 1.7;
+
+        margin-bottom: 18px;
+
+    }
+
+
+    /* Botão voltar */
+
+    .botao-voltar {
+
+        font-size: 14px;
+
+    }
+
+}
+
+
+/* ========================================
+   CELULARES PEQUENOS
+======================================== */
+
+@media (max-width: 380px) {
+
+    #container,
+    .sobre-page #container {
+
+        width: calc(100% - 24px);
+
+    }
+
+
+    #sobre-mim h1 {
+
+        font-size: 26px;
+
+    }
+
+
+    .sobre-conteudo {
+
+        padding: 16px;
+
+    }
+
+}
+/* ========================================
+   PÁGINA DE SERVIÇOS
+======================================== */
+
+.servicos-page #container {
+
+    width: min(100% - 48px, 1100px);
+
+    margin: 40px auto 0;
+
+}
+
+
+/* TÍTULO */
+
+#servicos {
+
+    padding: 20px 0 40px;
+
+}
+
+
+#servicos h1 {
+
+    text-align: center;
+
+    font-size: 40px;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* GRID DOS CARDS */
+
+.servicos-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+
+}
+
+
+/* CARD */
+
+.servico-card {
+
+    padding: 28px;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--stroke-color);
+
+    border-radius: 16px;
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border 0.2s ease;
+
+}
+
+
+.servico-card:hover {
+
+    transform: translateY(-5px);
+
+    background: var(--surface-color-hover);
+
+    border: 1px solid var(--text-color);
+
+}
+
+
+/* ÍCONE */
+
+.servico-icon {
+
+    font-size: 36px;
+
+    margin-bottom: 18px;
+
+}
+
+
+/* TÍTULO DO CARD */
+
+.servico-card h2 {
+
+    font-size: 20px;
+
+    margin-bottom: 12px;
+
+}
+
+
+/* DESCRIÇÃO */
+
+.servico-card p {
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    opacity: 0.85;
+
+}
+
+
+/* TECNOLOGIAS */
+
+.tecnologias {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 20px;
+
+}
+
+
+.tecnologias span {
+
+    padding: 6px 10px;
+
+    font-size: 12px;
+
+    border: 1px solid var(--stroke-color);
+
+    border-radius: 999px;
+
+    background: var(--surface-color);
+
+}
+
+
+/* CELULAR */
+
+@media (max-width: 700px) {
+
+    .servicos-page #container {
+
+        width: min(100% - 32px, 500px);
+
+        margin-top: 24px;
+
+    }
+
+
+    #servicos h1 {
+
+        font-size: 30px;
+
+    }
+
+
+    .servicos-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+
+    }
+
+
+    .servico-card {
+
+        padding: 22px;
+
+    }
+
+
+    .servico-icon {
+
+        font-size: 32px;
+
+    }
+
+}
+/* ========================================
+   PÁGINA DE CONTATO
+======================================== */
+
+.contato-page #container {
+
+    width: min(100% - 48px, 800px);
+
+    margin: 40px auto 0;
+
+}
+
+
+/* ÁREA DE CONTATO */
+
+#contato {
+
+    padding: 20px 0 40px;
+
+}
+
+
+/* TÍTULO */
+
+#contato h1 {
+
+    text-align: center;
+
+    font-size: 40px;
+
+    margin-bottom: 10px;
+
+}
+
+
+#contato .subtitulo {
+
+    text-align: center;
+
+    opacity: 0.8;
+
+    margin-bottom: 32px;
+
+}
+
+
+/* OPÇÕES */
+
+.contato-opcoes {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+
+}
+
+
+/* CARD */
+
+.contato-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 28px;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--stroke-color);
+
+    border-radius: 16px;
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border 0.2s ease;
+
+}
+
+
+/* HOVER */
+
+.contato-card:hover {
+
+    transform: translateY(-5px);
+
+    background: var(--surface-color-hover);
+
+    border: 1px solid var(--text-color);
+
+}
+
+
+/* ÍCONE */
+
+.contato-icon {
+
+    font-size: 40px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* TÍTULO */
+
+.contato-card h2 {
+
+    font-size: 20px;
+
+    margin-bottom: 8px;
+
+}
+
+
+/* TEXTO */
+
+.contato-card p {
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    opacity: 0.8;
+
+}
+
+
+/* ========================================
+   CELULAR
+======================================== */
+
+@media (max-width: 700px) {
+
+    .contato-page #container {
+
+        width: min(100% - 32px, 500px);
+
+        margin-top: 24px;
+
+    }
+
+
+    #contato h1 {
+
+        font-size: 30px;
+
+    }
+
+
+    #contato .subtitulo {
+
+        font-size: 14px;
+
+        line-height: 1.6;
+
+    }
+
+
+    .contato-opcoes {
+
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+
+    }
+
+
+    .contato-card {
+
+        padding: 22px;
+
+    }
+
+
+    .contato-icon {
+
+        font-size: 34px;
+
+    }
+
 }
